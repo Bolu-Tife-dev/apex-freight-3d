@@ -87,7 +87,7 @@ export default function Truck({
       group.current.rotation.z = Math.sin(t * 2.4) * 0.001
     }
     if (glow.current) {
-      glow.current.material.emissiveIntensity = (headlightsOn ? 3.2 : 0.1) + Math.sin(t * 6) * 0.15
+      glow.current.emissiveIntensity = (headlightsOn ? 3.2 : 0.1) + Math.sin(t * 6) * 0.15
     }
   })
 
