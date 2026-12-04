@@ -61,21 +61,39 @@ function LidarCone({ active }) {
   )
 }
 
-function CargoContainer({ position, color = '#d45a2a', emissive = '#000' }) {
+function CargoContainer({ position, color = '#b54a24', emissive = '#000' }) {
+  const ribs = Math.floor(6 * 2.4)
   return (
     <group position={position}>
       <mesh castShadow receiveShadow>
         <boxGeometry args={[2.4, 2.4, 6]} />
-        <meshStandardMaterial color={color} metalness={0.25} roughness={0.6} />
+        <meshPhysicalMaterial color={color} metalness={0.35} roughness={0.45} clearcoat={0.25} clearcoatRoughness={0.4} />
       </mesh>
-      <mesh position={[0, 0, 0]}>
-        <boxGeometry args={[2.42, 2.42, 6.02]} />
-        <meshStandardMaterial color={emissive !== '#000' ? emissive : '#222'} wireframe transparent opacity={emissive !== '#000' ? 0.25 : 0.06} />
-      </mesh>
-      <mesh position={[0, 1.22, 0]}>
-        <boxGeometry args={[2.5, 0.04, 6.1]} />
-        <meshStandardMaterial color="#9aa8b6" metalness={0.8} roughness={0.25} />
-      </mesh>
+      {/* Corrugation ribs */}
+      {Array.from({ length: ribs }).map((_, i) => (
+        <mesh key={`r${i}`} position={[1.205, 0, -2.85 + i * 0.26]} castShadow>
+          <boxGeometry args={[0.015, 2.35, 0.08]} />
+          <meshStandardMaterial color={color} metalness={0.3} roughness={0.5} />
+        </mesh>
+      ))}
+      {Array.from({ length: ribs }).map((_, i) => (
+        <mesh key={`l${i}`} position={[-1.205, 0, -2.85 + i * 0.26]} castShadow>
+          <boxGeometry args={[0.015, 2.35, 0.08]} />
+          <meshStandardMaterial color={color} metalness={0.3} roughness={0.5} />
+        </mesh>
+      ))}
+      {/* Frame */}
+      <mesh position={[0, 1.22, 0]} castShadow><boxGeometry args={[2.46, 0.06, 6.06]} /><meshStandardMaterial color="#8f9aa6" metalness={0.85} roughness={0.25} /></mesh>
+      <mesh position={[0, -1.22, 0]} castShadow><boxGeometry args={[2.46, 0.06, 6.06]} /><meshStandardMaterial color="#7f8a96" metalness={0.85} roughness={0.28} /></mesh>
+      {[-1.2, 1.2].map((x) => [-3, 3].map((z) => (
+        <mesh key={`${x}${z}`} position={[x, 0, z]} castShadow><boxGeometry args={[0.08, 2.45, 0.08]} /><meshStandardMaterial color="#8a95a1" metalness={0.85} roughness={0.25} /></mesh>
+      )))}
+      {emissive !== '#000' && (
+        <mesh>
+          <boxGeometry args={[2.43, 2.43, 6.03]} />
+          <meshStandardMaterial color={emissive} emissive={emissive} emissiveIntensity={0.35} wireframe transparent opacity={0.12} />
+        </mesh>
+      )}
     </group>
   )
 }
