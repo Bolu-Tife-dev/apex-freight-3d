@@ -139,22 +139,24 @@ export default function Experience({ scrollRef, targetScrollRef }) {
 
   return (
     <>
-      <ambientLight intensity={nightVision ? 0.12 : 0.35} />
-      <hemisphereLight args={['#7ec8ff', '#0a1018', nightVision ? 0.15 : 0.45]} />
+      <ambientLight intensity={nightVision ? 0.12 : 0.28} />
+      <hemisphereLight args={['#9fd4ff', '#1a1f26', nightVision ? 0.18 : 0.55]} />
       <directionalLight
-        position={[18, 25, 10]}
-        intensity={nightVision ? 0.3 : 1.6}
-        color={nightVision ? '#7effa0' : '#fff0d6'}
+        position={[18, 28, 12]}
+        intensity={nightVision ? 0.35 : 2.2}
+        color={nightVision ? '#7effa0' : '#ffe8c8'}
         castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-far={80}
-        shadow-camera-left={-30}
-        shadow-camera-right={30}
-        shadow-camera-top={30}
-        shadow-camera-bottom={-30}
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-far={90}
+        shadow-camera-left={-35}
+        shadow-camera-right={35}
+        shadow-camera-top={35}
+        shadow-camera-bottom={-35}
+        shadow-bias={-0.0002}
       />
-      <Environment preset="night" />
-      <Stars radius={140} depth={80} count={2500} factor={3} saturation={0.2} fade speed={0.6} />
+      <directionalLight position={[-12, 10, -20]} intensity={nightVision ? 0.08 : 0.45} color="#7ec8ff" />
+      <Environment preset="city" environmentIntensity={nightVision ? 0.25 : 0.9} />
+      <Stars radius={140} depth={80} count={2200} factor={2.6} saturation={0.15} fade speed={0.5} />
 
       <Road />
       <AmbientParticles count={450} />
@@ -168,10 +170,10 @@ export default function Experience({ scrollRef, targetScrollRef }) {
       </Suspense>
 
       <EffectComposer multisampling={0}>
-        <Bloom luminanceThreshold={0.75} mipmapBlur intensity={nightVision ? 1.4 : 0.85} />
+        <Bloom luminanceThreshold={0.9} mipmapBlur intensity={nightVision ? 1.2 : 0.45} />
         <ChromaticAberration blendFunction={BlendFunction.NORMAL} offset={chromaOffset} radialModulation={false} modulationOffset={0} />
-        <Noise opacity={0.025} blendFunction={BlendFunction.SOFT_LIGHT} />
-        <Vignette eskil={false} offset={0.12} darkness={nightVision ? 0.9 : 0.65} />
+        <Noise opacity={0.015} blendFunction={BlendFunction.SOFT_LIGHT} />
+        <Vignette eskil={false} offset={0.1} darkness={nightVision ? 0.9 : 0.55} />
       </EffectComposer>
     </>
   )
