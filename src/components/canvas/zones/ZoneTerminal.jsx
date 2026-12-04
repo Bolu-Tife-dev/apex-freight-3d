@@ -23,13 +23,19 @@ function CargoBox({ position, size, label, selected, onSelect }) {
       onPointerOut={() => { setHover(false); document.body.style.cursor = 'crosshair' }}
       onClick={(e) => { e.stopPropagation(); onSelect(size) }}
     >
-      <mesh castShadow>
+      <mesh castShadow receiveShadow>
         <boxGeometry args={[1.1, 1.1, 1.1]} />
-        <meshStandardMaterial color={selected ? '#6a4a1f' : '#183247'} metalness={0.4} roughness={0.45} />
+        <meshPhysicalMaterial color={selected ? '#7a5320' : '#1f3f57'} metalness={0.45} roughness={0.38} clearcoat={0.35} clearcoatRoughness={0.3} />
       </mesh>
+      {Array.from({ length: 6 }).map((_, i) => (
+        <mesh key={i} position={[0.555, 0, -0.45 + i * 0.18]}>
+          <boxGeometry args={[0.01, 1.05, 0.04]} />
+          <meshStandardMaterial color={selected ? '#946528' : '#294f69'} metalness={0.4} roughness={0.45} />
+        </mesh>
+      ))}
       <mesh>
-        <boxGeometry args={[1.12, 1.12, 1.12]} />
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={selected ? 1.2 : 0.4} wireframe transparent opacity={0.55} />
+        <boxGeometry args={[1.13, 1.13, 1.13]} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={selected ? 0.9 : 0.25} wireframe transparent opacity={0.18} />
       </mesh>
       <Text position={[0, 0, 0.58]} fontSize={0.14} color="#eef6ff" anchorX="center" anchorY="middle">
         {label}
