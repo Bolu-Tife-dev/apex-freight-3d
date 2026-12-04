@@ -37,7 +37,7 @@ export default function App() {
         className="canvas-root"
         shadows
         dpr={[1, 1.75]}
-        gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
+        gl={{ antialias: true, alpha: false, powerPreference: 'high-performance', toneMapping: 4, toneMappingExposure: 1.18 }}
         camera={{ fov: 50, near: 0.1, far: 350, position: [0, 3.2, 10] }}
       >
         <color attach="background" args={['#02050a']} />
